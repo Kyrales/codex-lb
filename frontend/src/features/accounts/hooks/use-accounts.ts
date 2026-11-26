@@ -17,11 +17,13 @@ import {
   probeAccount,
   reactivateAccount,
   setAccountAlias,
+  setAccountSubscriptionInfo,
   updateAccount,
   updateAccountLimitWarmup,
   updateAccountRoutingPolicy,
 } from "@/features/accounts/api";
 import type {
+  AccountSubscriptionInfoRequest,
   AccountRoutingPolicy,
   AccountUsageResetConsumeResponse,
 } from "@/features/accounts/schemas";
@@ -110,6 +112,12 @@ export function useAccountMutations() {
     onError: (error: Error) => {
       toast.error(error.message || t("accounts.toasts.resumeFailed"));
     },
+  });
+
+  const subscriptionInfoMutation = useMutation({
+    mutationFn: ({ accountId, payload }: { accountId: string; payload: AccountSubscriptionInfoRequest }) =>
+      setAccountSubscriptionInfo(accountId, payload),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["accounts", "list"] }),
   });
 
   const setAliasMutation = useMutation({
@@ -247,6 +255,7 @@ export function useAccountMutations() {
     pauseMutation,
     resumeMutation,
     setAliasMutation,
+    subscriptionInfoMutation,
     deleteMutation,
     probeMutation,
     usageResetMutation,

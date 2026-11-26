@@ -1,6 +1,8 @@
 import { del, get, patch, post, put } from "@/lib/api-client";
 
 import {
+  AccountSubscriptionInfoRequestSchema,
+  AccountSubscriptionInfoResponseSchema,
   AccountActionResponseSchema,
   AccountAliasRequestSchema,
   AccountAliasResponseSchema,
@@ -30,6 +32,7 @@ import {
   RuntimeConnectAddressResponseSchema,
 } from "@/features/accounts/schemas";
 import type {
+  AccountSubscriptionInfoRequest,
   AccountRoutingPolicy,
   AccountUsageResetConsumeRequest,
 } from "@/features/accounts/schemas";
@@ -60,6 +63,14 @@ export function reactivateAccount(accountId: string) {
   return post(
     `${ACCOUNTS_BASE_PATH}/${encodeURIComponent(accountId)}/reactivate`,
     AccountActionResponseSchema,
+  );
+}
+
+export function setAccountSubscriptionInfo(accountId: string, payload: AccountSubscriptionInfoRequest) {
+  return put(
+    `${ACCOUNTS_BASE_PATH}/${encodeURIComponent(accountId)}/subscription`,
+    AccountSubscriptionInfoResponseSchema,
+    { body: AccountSubscriptionInfoRequestSchema.parse(payload) },
   );
 }
 

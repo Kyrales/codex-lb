@@ -2,6 +2,7 @@ import { Flame, Shield, ShieldCheck } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { Badge } from "@/components/ui/badge";
+import { AccountSubscriptionInfo } from "./account-subscription-info";
 import { cn } from "@/lib/utils";
 import { isEmailLabel } from "@/components/blur-email";
 import { usePrivacyStore } from "@/hooks/use-privacy";
@@ -90,6 +91,10 @@ export function AccountListItem({
   const statusEligibilityHint = status === "active" ? t("accounts.listItem.statusActiveHint") : undefined;
 
   return (
+    <div className={cn(
+      "relative min-w-0 rounded-lg transition-colors",
+      selected ? "bg-primary/8 ring-1 ring-primary/25" : "hover:bg-muted/50",
+    )}>
     <button
       type="button"
       // Native title on the focusable row doubles as the accessible
@@ -97,10 +102,7 @@ export function AccountListItem({
       // status-vs-eligibility hint without hovering the badge.
       title={statusEligibilityHint}
       onClick={() => onSelect(account.accountId)}
-      className={cn(
-        "relative min-w-0 w-full rounded-lg px-3 py-2.5 text-left transition-colors",
-        selected ? "bg-primary/8 ring-1 ring-primary/25" : "hover:bg-muted/50",
-      )}
+      className="relative min-w-0 w-full rounded-lg px-3 py-2.5 text-left"
     >
       {showResetCreditBadge && availableResetCredits > 0 ? (
         <span className="absolute -top-1 -right-1 grid h-5 min-w-[1.25rem] place-items-center rounded-full bg-primary px-1 text-[10px] font-medium text-primary-foreground">
@@ -166,6 +168,12 @@ export function AccountListItem({
         <span className="min-w-0 truncate">{warmupMeta}</span>
       </div>
     </button>
+    {account.subscriptionExpiresOn || account.sellerUrl ? (
+      <div className="px-3 pb-2.5">
+        <AccountSubscriptionInfo expiresOn={account.subscriptionExpiresOn} sellerUrl={account.sellerUrl} />
+      </div>
+    ) : null}
+    </div>
   );
 }
 

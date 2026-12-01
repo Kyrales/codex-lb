@@ -33,6 +33,8 @@
   "dashboard.requestDetails.stickyKind": "粘性类型",
   "dashboard.requestDetails.stickyKeyHash": "粘性键哈希",
   "dashboard.requestDetails.copyStickyKeyHash": "复制粘性键哈希",
+  "accounts.sort.subscription_asc": "订阅剩余天数（升序）",
+  "accounts.sort.subscription_desc": "订阅剩余天数（降序）",
   "accounts.subscription.title": "订阅",
   "accounts.subscription.description": "仅供参考，可留空。订阅有效期包含所选日期。",
   "accounts.subscription.validThrough": "有效期至",

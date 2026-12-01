@@ -33,6 +33,8 @@
   "dashboard.requestDetails.stickyKind": "고정 유형",
   "dashboard.requestDetails.stickyKeyHash": "고정 키 해시",
   "dashboard.requestDetails.copyStickyKeyHash": "고정 키 해시 복사",
+  "accounts.sort.subscription_asc": "구독 잔여일 (적은 순)",
+  "accounts.sort.subscription_desc": "구독 잔여일 (많은 순)",
   "accounts.subscription.title": "구독",
   "accounts.subscription.description": "선택 정보입니다. 구독은 지정한 날짜까지 유효합니다.",
   "accounts.subscription.validThrough": "유효 기한",

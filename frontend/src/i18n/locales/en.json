@@ -33,6 +33,8 @@
   "dashboard.requestDetails.stickyKind": "Sticky kind",
   "dashboard.requestDetails.stickyKeyHash": "Sticky key hash",
   "dashboard.requestDetails.copyStickyKeyHash": "Copy sticky key hash",
+  "accounts.sort.subscription_asc": "Subscription days (fewest first)",
+  "accounts.sort.subscription_desc": "Subscription days (most first)",
   "accounts.subscription.title": "Subscription",
   "accounts.subscription.description": "Optional information only. The subscription is valid through this date.",
   "accounts.subscription.validThrough": "Valid through",

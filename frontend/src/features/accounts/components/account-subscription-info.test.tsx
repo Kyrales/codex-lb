@@ -4,6 +4,15 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AccountSubscriptionInfo } from "./account-subscription-info";
 
 describe("AccountSubscriptionInfo", () => {
+  it.each([["2026-11-30", true], ["2026-12-01", true], ["2026-12-02", false], ["2026-11-26", true]])(
+    "emphasizes the whole subscription label for 0 through 5 days inclusive (%s)", (expiresOn, urgent) => {
+      render(<AccountSubscriptionInfo expiresOn={expiresOn} sellerUrl="https://example.com" />);
+      const label = screen.getByText(/Until/);
+      if (urgent) expect(label).toHaveClass("font-bold", "text-red-600", "bg-red-500/10");
+      else expect(label).not.toHaveClass("font-bold", "text-red-600", "bg-red-500/10");
+      expect(screen.getByRole("link", { name: "Open seller cabinet" })).toBeVisible();
+    },
+  );
   beforeEach(() => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date(2026, 10, 26, 12));

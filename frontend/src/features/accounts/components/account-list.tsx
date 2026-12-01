@@ -78,7 +78,7 @@ export function AccountList({
   }, [accounts, quotaDisplay, search, statusFilter, activeSortMode]);
 
   return (
-    <div className="flex max-h-[calc(100dvh-15rem)] min-h-0 min-w-0 flex-1 flex-col space-y-3">
+    <div className="flex max-h-[calc(100dvh-14rem)] min-h-0 min-w-0 flex-1 flex-col gap-2">
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         <div className="relative min-w-0 sm:col-span-2">
           <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground/60" aria-hidden />
@@ -154,7 +154,7 @@ export function AccountList({
       {helpOpen && !readOnly ? <WindowsOauthHelp /> : null}
 
       <div
-        className="flex-1 min-h-0 space-y-1 overflow-y-auto p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex-1 min-h-0 space-y-0.5 overflow-y-auto p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         data-testid="account-list-scroll-region"
       >
         {filtered.length === 0 ? (
@@ -178,13 +178,12 @@ export function AccountList({
             />
           ))
         )}
-      </div>
-
       {accounts.length > 0 ? (
         <p className="px-1 text-[11px] leading-snug text-muted-foreground/80">
           {t("accounts.list.statusEligibilityNote")}
         </p>
       ) : null}
+      </div>
 
       <AddAccountDialog
         open={chooserOpen}

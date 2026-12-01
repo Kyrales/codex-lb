@@ -18,6 +18,10 @@ describe("AccountListItem", () => {
     expect(onSelect).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button"));
     expect(onSelect).toHaveBeenCalledWith("acc_primary");
+    onSelect.mockClear();
+    fireEvent.click(screen.getByText(/Warm-up off/));
+    expect(onSelect).toHaveBeenCalledOnce();
+    expect(screen.getByRole("button")).toHaveAccessibleDescription(/Warm-up off/);
     screen.getByRole("button").focus();
     await user.keyboard("{Enter} ");
     expect(onSelect).toHaveBeenCalledTimes(3);

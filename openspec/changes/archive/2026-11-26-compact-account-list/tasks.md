@@ -1,0 +1,6 @@
+- [x] Capture baseline visibility using 12 populated accounts in a browser.
+- [x] Tighten row/footer spacing and expand scroll area; retain selection/link accessibility.
+- [x] Verify more complete rows fit at the same viewport, with readable metadata and no overflow on desktop/mobile.
+- [x] Run Accounts tests, typecheck, lint and build; record evidence.
+- [x] Add and verify subscription-days sort options in both directions, with undated accounts last.
+- [x] Emphasize the whole subscription label in bold red at 0–5 remaining days inclusive; verify 4/5/6/0-day boundaries.

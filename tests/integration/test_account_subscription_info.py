@@ -183,15 +183,16 @@ def test_subscription_migration_upgrade_downgrade_preserves_existing_data(tmp_pa
             (id,email,plan_type,status,access_token_encrypted,refresh_token_encrypted,id_token_encrypted,last_refresh,codex_installation_id)
             VALUES ('existing','existing@example.com','plus','active',X'01',X'02',X'03','2026-11-26','installation')""")
         )
-    run_upgrade(database_url, "head", bootstrap_legacy=False)
-    assert not check_schema_drift(database_url)
+    run_upgrade(database_url, "20261126_000000_add_account_subscription_info", bootstrap_legacy=False)
     with engine.begin() as conn:
         row = conn.execute(text("SELECT subscription_expires_on,seller_url,access_token_encrypted FROM accounts")).one()
         assert row == (None, None, b"\x01")
         conn.execute(text("UPDATE accounts SET subscription_expires_on='2026-12-15',seller_url='https://example.com'"))
     run_upgrade(database_url, "head", bootstrap_legacy=False)
+    assert not check_schema_drift(database_url)
     with engine.connect() as conn:
-        assert conn.execute(text("SELECT seller_url FROM accounts")).scalar_one() == "https://example.com"
+        row = conn.execute(text("SELECT subscription_expires_on,seller_url,access_token_encrypted FROM accounts")).one()
+        assert row == ("2026-12-15", "https://example.com", b"\x01")
     command.downgrade(_build_alembic_config(database_url), parent)
     with engine.connect() as conn:
         assert conn.execute(text("SELECT access_token_encrypted FROM accounts")).scalar_one() == b"\x01"

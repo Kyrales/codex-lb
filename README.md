@@ -8,6 +8,13 @@ python oauth sqlalchemy dashboard load-balancer openai rate-limit api-proxy code
 
 # codex-lb
 
+> [!NOTE]
+> **Kyrales fork changes**
+>
+> - **Subscription details.** Set an optional expiry date and seller link for each account directly in the dashboard. The list and account details show the date and days remaining, with the term highlighted when five days or fewer remain.
+> - **Account list.** Compact rows show more accounts at once. Sort by subscription days in either direction, with undated accounts always last.
+> - **Codex compatibility.** The Responses API accepts `include: ["output.encrypted_content"]`, so Codex can replay encrypted tool output without the proxy rejecting that request.
+
 ![codex-lb](docs/screenshots/banner.jpg)
 
 **English** | [简体中文](./README.zh-CN.md)

@@ -27,7 +27,7 @@ describe("Accounts sort selector", () => {
   it("sorts subscription days in both directions and keeps undated accounts last", async () => {
     const user = userEvent.setup();
     render(<List />);
-    const sort = screen.getAllByRole("combobox")[1];
+    const sort = screen.getByRole("combobox", { name: "Sort accounts" });
     await user.click(sort);
     await user.click(await screen.findByRole("option", { name: "Subscription days (fewest first)" }));
     expect(visibleOrder()).toEqual(["zero", "high", "unknown"]);
